@@ -3,7 +3,7 @@
 
 ## Customizing a vertex, reserved HTML classes.
 ### .measurable
-helper [fiddle](https://jsfiddle.net/Naraku/gcuxvy2q/) for generating valid options.
+helper [tool](https://jsfiddle.net/Naraku/gcuxvy2q/) for generating valid options.
 
 Allows the element to move, resize, rotate with defined constraints while measuring the size, location, rotation with the possibility to store those values inside modelling attributes.
 

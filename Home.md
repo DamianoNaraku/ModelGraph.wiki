@@ -15,8 +15,22 @@ The behaviour is ruled by those attributes.
 > contains a rule for changing a modelling attribute value according to the GUI status of the element. the rule have a left and a right part separated by a `=` character.
 The left part must be a variable, currently all variables in this context must end with `value`, and it is impossible for example to set the upperbound according to the gui position. Although it is easily implementable it is probably undesirable for anything other than `value`.
 The right part can be any javascript code mixed with one of those predefined variables:
-> * width, height, positionRelX, positionRelY, positionAbsX, positionAbsY, relativeTargetSizeX, relativeTargetSizeY, relativeTargetSizeW, relativeTargetSizeH, absoluteTargetSizeX, absoluteTargetSizeY, absoluteTargetSizeW, absoluteTargetSizeH.
+> * width, height, positionRelX, positionRelY, positionAbsX, positionAbsY, relativeTargetSizeX, relativeTargetSizeY, relativeTargetSizeW, relativeTargetSizeH, absoluteTargetSizeX, absoluteTargetSizeY, absoluteTargetSizeW, absoluteTargetSizeH, a, attr, attrib, attributes.
 
+the last fours are all aliases for a list of custom html attributes that will be parsed following html orders and be used as variables.
+for example this is a valid variable emulation flow that will dinamically display his size:
+
+`<circle pi="3.1416" radius="width/2" area="a.pi * a.radius" export1="#exportID_area = a.area" export2="#exportID_radius = a.radius">`
+
+  `Circle description.`
+
+  `<br>Radius: <span id="exportID_radius" />;`
+
+  `<br>Area: <span id="exportID_area" />`
+
+`</circle>`
+
+NB: this example is missing the css's for styling it as a real circle because it's not the focus of the example.
 
 
 ***

@@ -31,7 +31,7 @@ The left part must be a variable, currently all variables in this context must e
 * `import`[.]* example: `import1="width = $##radiusAttributeName.value$ * 2"`
 ( logic -> html )
 This is the reverse of `rule`[.]* and is used to update the html according to changes in the logical model.
-this is not mandatory but highly suggested. If those attributes are missing the link between the graph and the logic will not be bi-directional and a change is made on the model through the propertyBar, the changes will not be graphically displayed. This is the only attribute that will not be updated or processed at every change of the measurable element, instead it will be processed when a change occurred in the logical model, allowing the html graphical representation to be coherent with it.
+this is not mandatory but highly suggested. If those attributes are missing the link between the graph and the logic will not be bi-directional and a change is made on the model through the propertyBar, the changes will not be graphically displayed. This is the only attribute type that will not be updated or processed at every change of the measurable element, instead it will be processed when a change occurred in the logical model, allowing the html graphical representation to be coherent with it.
 
 * `export`[.]* example: `export1="#DiameterWithjQuery[Selector="example"] = $##radiusAttributeName.value$ + a.radius"`
 ( (logic or html) -> html )

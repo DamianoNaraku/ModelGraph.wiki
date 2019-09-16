@@ -10,7 +10,7 @@ Allows the element to move, resize, rotate with defined constraints while measur
 The **_absolute target_** is the size of the graph containing the element.
 
 The behaviour is ruled by those attributes.
-* Any attribute will be evaluated computing his value as a javascript expression with some predefined variables and can be used to emulate variables for complex rules and condictions avoiding redundancy.
+* All the attributes will be evaluated at every graphical change of the .measurable element by computing the attribute value as a javascript expression mixed with some predefined variables and $##templateVariables$ and can be used to emulate variables for complex rules and condictions avoiding redundancy.
 List of predefined variables:
 > _width, height, positionRelX, positionRelY, positionAbsX, positionAbsY, relativeTargetSizeX, relativeTargetSizeY, relativeTargetSizeW, relativeTargetSizeH, absoluteTargetSizeX, absoluteTargetSizeY, absoluteTargetSizeW, absoluteTargetSizeH, a, attr, attrib, attributes_.
 
@@ -24,7 +24,7 @@ For example `diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` 
 
 * `relativeRootSelectorOfrule`[.]* specify a jquery selector to target at most 1 element that will be used as the he **_relative target_** for the paired `rule`[.]* attribute. Can be omitted.
 * `rule`[.]* example: `ruleRadius1="$##radiusAttributeName.value$ = width/2"`
-( html -> logic)
+(html -> logic)
 Contains a rule for changing a modelling attribute value according to the GUI status of the element. the rule have a left and a right part separated by a `=` character.
 The left part must be a variable, currently all variables in this context must end with `value`, and it is impossible for example to set the upperbound according to the gui position. Although it is easily implementable it is probably undesirable for anything other than `value`.
 

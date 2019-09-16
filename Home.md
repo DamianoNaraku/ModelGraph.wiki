@@ -20,13 +20,13 @@ The right part can be any javascript code mixed with one of those predefined var
 the last fours are all aliases for a list of custom html attributes that will be parsed following html orders and be used as variables.
 for example this is a valid variable emulation flow that will dinamically display his size:
 
-`<circle pi="3.1416" radius="width/2" area="a.pi * a.radius" export1="#exportID_area = a.area" export2="#exportID_radius = a.radius">`
+`<circle pi="3.1416" radius="width/2" area="a.pi * a.radius" export1="#exportID_radius = a.radius" export2=".exportID_area[thisSelectorIs="moreComplex"] = a.area">`
 
   `Circle description.`
 
   `<br>Radius: <span id="exportID_radius" />;`
 
-  `<br>Area: <span id="exportID_area" />`
+  `<br>Area: <span class="exportID_area" thisSelectorIs="moreComplex" />`
 
 `</circle>`
 

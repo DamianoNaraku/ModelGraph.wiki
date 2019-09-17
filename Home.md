@@ -43,6 +43,12 @@ For example printing the current sizes on a different element that will act as a
 The left part must be a JQuery selector extended with the custom "->AttributeName" selector.
 It is allowed only at the end of the selector and will select an attribute, allowing to put the right side of the expression as the attribute value instead as the innerHTML of the targets.
 
+* `constraint`[.]* example: `constraint1="width >= 3 + relativeTargetSizeW / 2"`
+This is similar `import`[.]* and is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or only in circles.
+
+The left part of the expression must be a predefined variable among `width, height, positionRelX, positionRelY, positionAbsX, positionAbsY`.
+
+
 
 This is a more complex example that shows the combined use of custom attributes and export attributes to emulate the behaviour of code variables and dinamically display his size:
 
@@ -59,4 +65,9 @@ This is a more complex example that shows the combined use of custom attributes 
 NB: this example is missing the css's for styling it as a real circle because it's not the focus of the example.
 
 
+
+Currently unsupported operations:
+* Keeping track of the movement pattern and setting up a variable not only according to the position of the measurable elements, but also according to the path used to get there.
+For example if the contrained path is a circle, the element started at the leftmost point and is currently on the rightmost point, it's not possible to tell anymore if the measurable reached that point following the upper arc of the circle or the lower arc.
+* Referencing more than 1 relative target, this limitation makes impossible for an element to be always equidistant from other elements. (although it's not hard to implement)
 ***

@@ -46,6 +46,8 @@ It is allowed only at the end of the selector and will select an attribute, allo
 * `constraint`[.]* example: `constraint1="width >= 3 + relativeTargetSizeW / 2"`
 This is similar `import`[.]* and is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or only in circles.
 
+This is the only attribute category that is computed not only after the size changes but also during them.
+
 The left part of the expression must be a predefined variable among `width, height, positionRelX, positionRelY, positionAbsX, positionAbsY`.
 
 

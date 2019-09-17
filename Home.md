@@ -76,4 +76,14 @@ Currently unsupported operations:
 * Keeping track of the movement pattern and setting up a variable not only according to the position of the measurable elements, but also according to the path used to get there.
 For example if the contrained path is a circle, the element started at the leftmost point and is currently on the rightmost point, it's not possible to tell anymore if the measurable reached that point following the upper arc of the circle or the lower arc.
 * Referencing more than 1 relative target, this limitation makes impossible for an element to be always equidistant from other elements. (although it's not hard to implement)
+
+Timing and parsing order of attributes:
+<table>
+<tr><td></td><th>Execution order</th><th>on refreshGUI</th><th>while changing</th><th>after changed</th></tr>
+<tr><th>other attributes</th><td>1°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>rule</th><td>2°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>export</th><td>3°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>constraint</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td></tr>
+<tr><th>import</th><td>-</td><td>&#10004;</td><td>-</td><td>-</td></tr>
+</table>
 ***

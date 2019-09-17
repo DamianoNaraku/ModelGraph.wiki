@@ -50,6 +50,8 @@ The left part of the expression must be a predefined variable among `width, heig
 
 
 
+***
+
 This is a more complex example that shows the combined use of custom attributes and export attributes to emulate the behaviour of code variables and dinamically display his size:
 
 `<circle class="measurable" pi="3.1416" radius="width/2" area="a.pi * a.radius" export1="#exportID_radius = a.radius" export2=".exportID_area[thisSelectorIs="moreComplex"] = a.area">`

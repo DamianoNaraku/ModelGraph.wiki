@@ -22,14 +22,19 @@ Since the evaluation order matters, be careful to place attributes with dependen
 For example `diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will be transformed in a string like `diameter="36 meters"`.
 
 
-* `relativeRootSelectorOfrule`[.]* specify a jquery selector to target at most 1 element that will be used as the he **_relative target_** for the paired `rule`[.]* attribute. Can be omitted.
+* `relativeRootSelectorOfrule`[.]*
+
+Specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `rule`[.]* attribute. Can be omitted.
+
 * `rule`[.]* example: `ruleRadius1="$##radiusAttributeName.value$ = width/2"`
 (html -> logic)
+
 Contains a rule for changing a modelling attribute value according to the GUI status of the element. the rule have a left and a right part separated by a `=` character.
 The left part must be a variable, currently all variables in this context must end with `value`, and it is impossible for example to set the upperbound according to the gui position. Although it is easily implementable it is probably undesirable for anything other than `value`.
 
 * `import`[.]* example: `import1="width = $##radiusAttributeName.value$ * 2"`
 ( logic -> html )
+
 This is the reverse of `rule`[.]* and is used to update the html according to changes in the logical model.
 this is not mandatory but highly suggested. If those attributes are missing the link between the graph and the logic will not be bi-directional and a change is made on the model through the propertyBar, the changes will not be graphically displayed. This is the only attribute type that will not be updated or processed at every change of the measurable element, instead it will be processed when a change occurred in the logical model, allowing the html graphical representation to be coherent with it.
 
@@ -37,6 +42,7 @@ The left part of the expression must be a predefined variable among `width, heig
 
 * `export`[.]* example: `export1="#DiameterWith[jQuerySelector="example"] = $##radiusAttributeName.value$ + a.radius"`
 ( (logic or html) -> html )
+
 This allows to display in other target html elements the current status of the graphical or logical view of the model.
 For example printing the current sizes on a different element that will act as a descriptor for the .measurable dynamical element.
 
@@ -44,7 +50,8 @@ The left part must be a JQuery selector extended with the custom "->AttributeNam
 It is allowed only at the end of the selector and will select an attribute, allowing to put the right side of the expression as the attribute value instead as the innerHTML of the targets.
 
 * `constraint`[.]* example: `constraint1="width >= 3 + relativeTargetSizeW / 2"`
-This is similar `import`[.]* and is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or only in circles.
+
+This is behaving like `import`[.]* but with a different execution time and it is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or in circles.
 
 This is the only attribute category that is computed not only after the size changes but also during them.
 

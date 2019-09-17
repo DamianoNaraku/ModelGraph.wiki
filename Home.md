@@ -67,6 +67,8 @@ This is a more complex example that shows the combined use of custom attributes 
 NB: this example is missing the css's for styling it as a real circle because it's not the focus of the example.
 
 
+***
+
 
 Currently unsupported operations:
 * Keeping track of the movement pattern and setting up a variable not only according to the position of the measurable elements, but also according to the path used to get there.

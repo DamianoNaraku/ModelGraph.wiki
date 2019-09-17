@@ -51,7 +51,7 @@ It is allowed only at the end of the selector and will select an attribute, allo
 
 * `constraint`[.]* example: `constraint1="width >= 3 + relativeTargetSizeW / 2"`
 
-This is behaving like `import`[.]* but with a different execution time and it is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or in circles.
+This is behaving like `import`[.]* but allowing inequalities and with a different execution time. It is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or in circles.
 
 This is the only attribute category that is computed not only after the size changes but also during them.
 

@@ -10,7 +10,7 @@ Allows the element to move, resize, rotate with defined constraints while measur
 The **_absolute target_** is the size of the graph containing the element.
 
 The behaviour is ruled by those attributes.
-* All the attributes except `class` and `id` will be evaluated at every graphical change of the .measurable element by computing the attribute value as a javascript expression mixed with some predefined variables and $##templateVariables$ and can be used to emulate variables for complex rules and condictions avoiding redundancy.
+* All the attributes except `class`, `id` and `data`-* will be evaluated at every graphical change of the .measurable element by computing the attribute value as a javascript expression mixed with some predefined variables and $##templateVariables$ and can be used to emulate variables for complex rules and condictions avoiding redundancy.
 List of predefined variables:
 > _width, height, positionRelX, positionRelY, positionAbsX, positionAbsY, relativeTargetSizeX, relativeTargetSizeY, relativeTargetSizeW, relativeTargetSizeH, absoluteTargetSizeX, absoluteTargetSizeY, absoluteTargetSizeW, absoluteTargetSizeH, a, attr, attrib, attributes_.
 
@@ -21,6 +21,8 @@ Since the evaluation order matters, be careful to place attributes with dependen
 
 For example `diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will be transformed in a string like `diameter="36 meters"`.
 
+* `data-r_`[.]* specify jQueryUI's [resizable](https://jqueryui.com/resizable/) options.
+* `data-d_`[.]* specify jQueryUI's [draggable](https://jqueryui.com/draggable/) options.
 
 * `relativeRootSelectorOfrule`[.]*
 

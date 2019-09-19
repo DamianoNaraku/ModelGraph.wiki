@@ -30,28 +30,28 @@ The **_absolute target_** is the size of the graph containing the element.
 * `relativeRootSelectorOfrule`[.]* specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `_`[.]* attribute. Can be omitted.
 
 ### Pseudo-variables example:
-`diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will be transformed in a string like `diameter="36 meters"`.
+`_diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will create an attribute with a value like `diameter="36 meters"`.
 
 
-### `rule`[.]*
+### `_rule`[.]*
 
-Example: `ruleRadius1="$##radiusAttributeName.values$ = [width/2]"`
+Example: `_ruleRadius1="$##radiusAttributeName.values$ = [width/2]"`
 
 Contains a rule for changing a modelling attribute value according to the GUI status of the element. the rule have a left and a right part separated by a `=` character.
 The left part must be a variable, currently all variables in this context must end with `values`, and it is impossible for example to set the upperbound according to the gui position. Although it is easily implementable it is probably undesirable for anything other than `value`.
 
-### `import`[.]*
+### `_import`[.]*
 
-Example: `import1="width = $##radiusAttributeName.values$[0] * 2"`
+Example: `_import1="width = $##radiusAttributeName.values$[0] * 2"`
 
 This is the reverse of `rule`[.]* and is used to update the html according to changes in the logical model.
 this is not mandatory but highly suggested. If those attributes are missing the link between the graph and the logic will not be bi-directional and a change is made on the model through the propertyBar, the changes will not be graphically displayed. This is the only attribute type that will not be updated or processed at every change of the measurable element, instead it will be processed when a change occurred in the logical model, allowing the html graphical representation to be coherent with it.
 
 The left part of the expression must be a predefined variable among `width, height, positionRelX, positionRelY, positionAbsX, positionAbsY`.
 
-### `export`[.]*
+### `_export`[.]*
 
-Example: `export1="#DiameterWith[jQuerySelector="example"] = $##radiusAttributeName.values$[0] + a.radius"`
+Example: `_export1="#DiameterWith[jQuerySelector="example"] = $##radiusAttributeName.values$[0] + a.radius"`
 
 This allows to display in other target html elements the current status of the graphical or logical view of the model.
 For example printing the current sizes on a different element that will act as a descriptor for the .measurable dynamical element.
@@ -59,9 +59,9 @@ For example printing the current sizes on a different element that will act as a
 The left part must be a JQuery selector extended with the custom "->AttributeName" selector.
 It is allowed only at the end of the selector and will select an attribute, allowing to put the right side of the expression as the attribute value instead as the innerHTML of the targets.
 
-### `constraint`[.]*
+### `_constraint`[.]*
 
-Example: `constraint1="width >= 3 + relativeTargetSizeW / 2"`
+Example: `_constraint1="width >= 3 + relativeTargetSizeW / 2"`
 
 This is behaving like `import`[.]* but allowing inequalities and with a different execution time. It is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or in circles.
 
@@ -98,10 +98,10 @@ For example if the contrained path is a circle, the element started at the leftm
 Timing and parsing order of attributes:
 <table>
 <tr><td></td><th>Execution order</th><th>on refreshGUI</th><th>while changing</th><th>after changed</th></tr>
-<tr><th>other attributes</th><td>1°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
-<tr><th>rule</th><td>2°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
-<tr><th>export</th><td>3°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
-<tr><th>constraint</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td></tr>
-<tr><th>import</th><td>-</td><td>&#10004;</td><td>-</td><td>-</td></tr>
+<tr><th>Pseudo variables</th><td>1°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>_rule</th><td>2°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>_export</th><td>3°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>_constraint</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td></tr>
+<tr><th>_import</th><td>-</td><td>&#10004;</td><td>-</td><td>-</td></tr>
 </table>
 ***

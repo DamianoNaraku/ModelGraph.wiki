@@ -6,44 +6,52 @@
 helper [tool](https://jsfiddle.net/Naraku/gcuxvy2q/) for generating valid options.
 
 Allows the element to move, resize, rotate with defined constraints while measuring the size, location, rotation with the possibility to store those values inside modelling attributes.
-
-The **_absolute target_** is the size of the graph containing the element.
-
-The behaviour is ruled by those attributes.
-* All the attributes except `class`, `id` and `data-`[.]* will be evaluated at every graphical change of the .measurable element by computing the attribute value as a javascript expression mixed with some predefined variables and $##templateVariables$ and can be used to emulate variables for complex rules and condictions avoiding redundancy.
-List of predefined variables:
-> _width, height, positionRelX, positionRelY, positionAbsX, positionAbsY, relativeTargetSizeX, relativeTargetSizeY, relativeTargetSizeW, relativeTargetSizeH, absoluteTargetSizeX, absoluteTargetSizeY, absoluteTargetSizeW, absoluteTargetSizeH, a, attr, attrib, attributes_.
-
-the last fours are all aliases for a list of custom html attributes that will be parsed following html orders and be used as variables.
-This allows an attribute value to depend from another attribute value.
-
+His behaviour is ruled by 3 macro categories of attributes
+* `r_`[.]* specify jQueryUI's [resizable](https://jqueryui.com/resizable/) options.
+* `d_`[.]* specify jQueryUI's [draggable](https://jqueryui.com/draggable/) options.
+* `_`[.]* attributes are establishing the link between the logical model and his html view.
+They all have a mix of javascript, _predefined variables_ and `$##templateVariables$` as attribute values.
+The inner code will compute a single "return" value that is stored in a newly created variable with the same name without the `_` prefix.
+`_`[.]* attributes are further classified by those categories:
+** `_constraint`[.]* are limiting the size or position of the .measurable element according to the logical model or the position/size of other html elements.
+** `_rule`[.]* are establishing the link "html -> logic".
+** `_import`[.]* are establishing the link "logic -> html".
+** `_export`[.]* are establishing the link "(logic OR html) -> html", allowing to propagate the computed values to other elements.
+** `_`[.]* elements not falling in previous categories are called "pseudo-variables", they will compute a value that can be read by other attributes without any direct interference with the html or the logical model.
 Since the evaluation order matters, be careful to place attributes with dependencies only after all the attributes from which it is dependent and don't create circular references.
 
-For example `diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will be transformed in a string like `diameter="36 meters"`.
+List of predefined variables:
+> _width, height, positionRelX, positionRelY, positionAbsX, positionAbsY, relativeTargetSizeX, relativeTargetSizeY, relativeTargetSizeW, relativeTargetSizeH, absoluteTargetSizeX, absoluteTargetSizeY, absoluteTargetSizeW, absoluteTargetSizeH, a, attr, attrib, attributes_.
+the last fours are all aliases for a list of custom html attributes that will be parsed following html orders and be used as variables.
+This allows an attribute value to depend from another attribute computed value, making use of `_`'s pseudo-variables.
+The **_absolute target_** is the size of the graph containing the element.
 
-* `data-r_`[.]* specify jQueryUI's [resizable](https://jqueryui.com/resizable/) options.
-* `data-d_`[.]* specify jQueryUI's [draggable](https://jqueryui.com/draggable/) options.
+### Uncategorized
+* `relativeRootSelectorOfrule`[.]* specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `_`[.]* attribute. Can be omitted.
 
-* `relativeRootSelectorOfrule`[.]*
+### Pseudo-variables example:
+`diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will be transformed in a string like `diameter="36 meters"`.
 
-Specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `rule`[.]* attribute. Can be omitted.
 
-* `rule`[.]* example: `ruleRadius1="$##radiusAttributeName.value$ = width/2"`
-(html -> logic)
+### `rule`[.]*
+
+Example: `ruleRadius1="$##radiusAttributeName.values$ = [width/2]"`
 
 Contains a rule for changing a modelling attribute value according to the GUI status of the element. the rule have a left and a right part separated by a `=` character.
-The left part must be a variable, currently all variables in this context must end with `value`, and it is impossible for example to set the upperbound according to the gui position. Although it is easily implementable it is probably undesirable for anything other than `value`.
+The left part must be a variable, currently all variables in this context must end with `values`, and it is impossible for example to set the upperbound according to the gui position. Although it is easily implementable it is probably undesirable for anything other than `value`.
 
-* `import`[.]* example: `import1="width = $##radiusAttributeName.value$ * 2"`
-( logic -> html )
+### `import`[.]*
+
+Example: `import1="width = $##radiusAttributeName.values$[0] * 2"`
 
 This is the reverse of `rule`[.]* and is used to update the html according to changes in the logical model.
 this is not mandatory but highly suggested. If those attributes are missing the link between the graph and the logic will not be bi-directional and a change is made on the model through the propertyBar, the changes will not be graphically displayed. This is the only attribute type that will not be updated or processed at every change of the measurable element, instead it will be processed when a change occurred in the logical model, allowing the html graphical representation to be coherent with it.
 
 The left part of the expression must be a predefined variable among `width, height, positionRelX, positionRelY, positionAbsX, positionAbsY`.
 
-* `export`[.]* example: `export1="#DiameterWith[jQuerySelector="example"] = $##radiusAttributeName.value$ + a.radius"`
-( (logic or html) -> html )
+### `export`[.]*
+
+Example: `export1="#DiameterWith[jQuerySelector="example"] = $##radiusAttributeName.values$[0] + a.radius"`
 
 This allows to display in other target html elements the current status of the graphical or logical view of the model.
 For example printing the current sizes on a different element that will act as a descriptor for the .measurable dynamical element.
@@ -51,14 +59,15 @@ For example printing the current sizes on a different element that will act as a
 The left part must be a JQuery selector extended with the custom "->AttributeName" selector.
 It is allowed only at the end of the selector and will select an attribute, allowing to put the right side of the expression as the attribute value instead as the innerHTML of the targets.
 
-* `constraint`[.]* example: `constraint1="width >= 3 + relativeTargetSizeW / 2"`
+### `constraint`[.]*
+
+Example: `constraint1="width >= 3 + relativeTargetSizeW / 2"`
 
 This is behaving like `import`[.]* but allowing inequalities and with a different execution time. It is used to restrain the movements of the measurable element according to some formula, allowing for example to only move horizontally or in circles.
 
 This is the only attribute category that is computed not only after the size changes but also during them.
 
 The left part of the expression must be a predefined variable among `width, height, positionRelX, positionRelY, positionAbsX, positionAbsY`.
-
 
 
 ***

@@ -26,11 +26,11 @@ the last fours are all aliases for a list of custom html attributes that will be
 This allows an attribute value to depend from another attribute computed value, making use of `_`'s pseudo-variables.
 The **_absolute target_** is the size of the graph containing the element.
 
-### Uncategorized
-* `relativeRootSelectorOfrule`[.]* specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `_`[.]* attribute. Can be omitted.
-
 ### Pseudo-variables example:
 `_diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will create an attribute with a value like `diameter="36 meters"`.
+
+### Uncategorized
+* `relativeRootSelectorOfrule`[.]* specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `_`[.]* attribute. Can be omitted.
 
 
 ### `_rule`[.]*

@@ -57,7 +57,24 @@ This allows to display in other target html elements the current status of the g
 For example printing the current sizes on a different element that will act as a descriptor for the .measurable dynamical element.
 
 The left part must be a JQuery selector extended with the custom "->AttributeName" selector.
-It is allowed only at the end of the selector and will select an attribute, allowing to put the right side of the expression as the attribute value instead as the innerHTML of the targets.
+If present it is allowed only at the end of the selector and will select an attribute. It allows to put the right side of the expression as the attribute value instead as the innerHTML of the targets.
+
+### `_dstyle`
+
+Example: `_dstyle="max-width: $##varname$; flex-order:$##id$;"` OR  `_dstyle=" return 'max-width: ' + Math.pow($##varname$, 3) + ';'`
+
+This is behaving like `import`[.]* with a different execution time.
+
+The result of this variable evaluation will be merged (overriding intersecting values) with the current style attribute.
+
+Considering the absoluteTarget as the root, every children node with a `_dstyle` attribute will be evaluated when any of the childrens `measurable` are being interacted.
+
+This will allow for example to move 2 elements together as if they are one, or interact in more complex ways.
+The content of the rule can be more than a simple string, in that case it will be evaluated in a sandboxed contest using eval().
+Mind that if there are multiple statements, the final value will be the last statament executed, and the output should be a valid "style" string.
+
+This is the only attribute that does not allow predefined variables such as `width, height, positionRelX, positionRelY, positionAbsX, positionAbsY`.
+
 
 ### `_constraint`[.]*
 
@@ -97,11 +114,12 @@ For example if the contrained path is a circle, the element started at the leftm
 
 Timing and parsing order of attributes:
 <table>
-<tr><td></td><th>Execution order</th><th>on refreshGUI</th><th>while changing</th><th>after changed</th></tr>
-<tr><th>Pseudo variables</th><td>1°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
-<tr><th>_rule</th><td>2°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
-<tr><th>_export</th><td>3°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
-<tr><th>_constraint</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td></tr>
-<tr><th>_import</th><td>-</td><td>&#10004;</td><td>-</td><td>-</td></tr>
+<tr><td></td><th>Execution order</th><th>On refreshGUI</th><th>While changing</th><th>After changed</th><th>Triggered by</th></tr>
+<tr><th>Pseudo variables</th><td>1°</td><td>-</td><td>-</td><td>&#10004;</td><td>Self interaction</td></tr>
+<tr><th>_rule</th><td>2°</td><td>-</td><td>-</td><td>&#10004;</td><td>Self interaction</td></tr>
+<tr><th>_export</th><td>3°</td><td>-</td><td>-</td><td>&#10004;</td><td>Self interaction</td></tr>
+<tr><th>_constraint</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td><td>Self interaction</td></tr>
+<tr><th>_dstyle</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td><td>any .measurable interaction</td></tr>
+<tr><th>_import</th><td>-</td><td>&#10004;</td><td>-</td><td>-</td><td>Self interaction</td></tr>
 </table>
 ***

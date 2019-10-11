@@ -30,7 +30,7 @@ The **_absolute target_** is the size of the graph containing the element.
 `_diameter="($##radiusAttributeName.radius$ + width/2) + ' meters'"` will create an attribute with a value like `diameter="36 meters"`.
 
 ### Uncategorized
-* `relativeRootSelectorOfrule`[.]* specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `_`[.]* attribute. Can be omitted.
+* `relativeSelectorOf`[.]* specify a jquery selector to target at most 1 element that will be used as the **_relative target_** for the paired `_`[.]* attribute. If be omitted the absolute target is used as relative target too.
 
 
 ### `_rule`[.]*

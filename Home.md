@@ -95,9 +95,9 @@ Those commands have the same syntax as `_export`[.]*, if the target is an attrib
 The only difference between `_chainFinal`[.]* and `_chain`[.]* is the execution time.
 
 The main purpose for this attribute category is to avoid copy-pasting repeating rules common between different measurable elements, by using this you can write that rule once and referencing it using `_chain`[.]*'s.
-If the evaluated target is a single attribute, the result of the evaluation will be stored in the associated `chain`[.]* attribute as is done with attribute variables.
-This attribute can also be used to emulate an evaluation order change in other categories inside a common measurable html. For instance, `_constraint`[.]*'s are evaluated before `_dstyle`[.]*'s, so _dstyle will override conflicting _constraint results.
-Since chains are evaluated after all of them, you can target a _constraint with a _chain to re-evaluate it after the _dstyle.
+If the value is targeting exactly a single attribute on a single html element, the result of the evaluation will be stored in the associated `chain`[.]* attribute without the `_` prefix, as is done with attribute variables.
+This attribute can also be used to emulate an evaluation order change in other categories inside a common measurable html. For instance, `_constraint`[.]*'s are evaluated before `_dstyle`[.]\*'s, so `_dstyle` will override conflicting _constraint results.
+Since chains are evaluated after all of them, you can target a `_constraint` with a `_chain` to re-evaluate it after the `_dstyle`.
 
 ***
 
@@ -121,8 +121,8 @@ NB: this example is missing the css's for styling it as a real circle because it
 
 Currently unsupported operations:
 * Keeping track of the movement pattern and setting up a variable not only according to the position of the measurable elements, but also according to the path used to get there.
-For example if the contrained path is a circle, the element started at the leftmost point and is currently on the rightmost point, it's not possible to tell anymore if the measurable reached that point following the upper arc of the circle or the lower arc.
-* Referencing more than 1 relative target, this limitation makes impossible for an element to be always equidistant from other elements. (although it's not hard to implement)
+For example if the constrained path is a circle, the element started at the leftmost point and is currently on the rightmost point, it's not possible to tell anymore if the measurable reached that point following the upper or the lower arc of the circle.
+* Referencing more than 1 relative target. This limitation makes some task harder but achievables through absoluteTarget and some math.
 
 Timing and parsing order of attributes:
 <table>

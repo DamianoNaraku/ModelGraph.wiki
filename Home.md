@@ -86,6 +86,18 @@ This is the only attribute category that is computed not only after the size cha
 
 The left part of the expression must be a predefined variable among `width, height, positionRelX, positionRelY, positionAbsX, positionAbsY`.
 
+### `_chainFinal`[.]* and `_chain`[.]*
+
+Example: see `_export`[.]*
+
+Those commands have the same syntax as `_export`[.]*, if the target is an attribute it will force the attribute to be re-evaluated, if the target is an html element, it will force the re-evaluation of every oh his special attributes except for `_chain`[.]*'s
+
+The only difference between `_chainFinal`[.]* and `_chain`[.]* is the execution time.
+
+The main purpose for this attribute category is to avoid copy-pasting repeating rules common between different measurable elements, by using this you can write that rule once and referencing it using `_chain`[.]*'s.
+If the evaluated target is a single attribute, the result of the evaluation will be stored in the associated `chain`[.]* attribute as is done with attribute variables.
+This attribute can also be used to emulate an evaluation order change in other categories inside a common measurable html. For instance, `_constraint`[.]*'s are evaluated before `_dstyle`[.]*'s, so _dstyle will override conflicting _constraint results.
+Since chains are evaluated after all of them, you can target a _constraint with a _chain to re-evaluate it after the _dstyle.
 
 ***
 

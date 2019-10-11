@@ -114,12 +114,14 @@ For example if the contrained path is a circle, the element started at the leftm
 
 Timing and parsing order of attributes:
 <table>
-<tr><td></td><th>Execution order</th><th>On refreshGUI</th><th>While changing</th><th>After changed</th><th>Triggered by</th></tr>
-<tr><th>Pseudo variables</th><td>1°</td><td>-</td><td>-</td><td>&#10004;</td><td>Self interaction</td></tr>
-<tr><th>_rule</th><td>2°</td><td>-</td><td>-</td><td>&#10004;</td><td>Self interaction</td></tr>
-<tr><th>_export</th><td>3°</td><td>-</td><td>-</td><td>&#10004;</td><td>Self interaction</td></tr>
-<tr><th>_constraint</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td><td>Self interaction</td></tr>
-<tr><th>_dstyle</th><td>-</td><td>-</td><td>&#10004;</td><td>-</td><td>any .measurable interaction</td></tr>
-<tr><th>_import</th><td>-</td><td>&#10004;</td><td>-</td><td>-</td><td>Self interaction</td></tr>
+<tr><td></td><th>Execution order</th><th>On refreshGUI</th><th>While changing</th><th>After changed</th></tr>
+<tr><th>Pseudo variables</th><td>1°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>_rule</th><td>2°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>_export</th><td>3°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>_chainFinal</th><td>4°</td><td>-</td><td>-</td><td>&#10004;</td></tr>
+<tr><th>_constraint</th><td>1°</td><td>-</td><td>&#10004;</td><td>-</td></tr>
+<tr><th>_dstyle</th><td>2°</td><td>&#10004;</td><td>&#10004;</td><td>-</td></tr>
+<tr><th>_chain</th><td>3°</td><td>-</td><td>&#10004;</td><td>-</td></tr>
+<tr><th>_import</th><td>-</td><td>&#10004;</td><td>-</td><td>-</td></tr>
 </table>
 ***

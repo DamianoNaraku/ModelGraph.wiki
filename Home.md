@@ -59,7 +59,7 @@ For example printing the current sizes on a different element that will act as a
 The left part must be a JQuery selector extended with the custom "->AttributeName" selector.
 If present it is allowed only at the end of the selector and will select an attribute. It allows to put the right side of the expression as the attribute value instead as the innerHTML of the targets.
 
-Since the jquery selector will be applied to the whole document, it is often useful to prepend $##id$ to limit the search scope at childrens of the html representing the current modelling element.
+Since the jquery selector will be applied to the whole document, it is often useful to prepend `$##id$` to limit the search scope at childrens of the html representing the current modelling element.
 
 ### `_dstyle`
 

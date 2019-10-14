@@ -142,4 +142,9 @@ Timing and parsing order of attributes:
 ### Interaction with templates
 Every template will be replaced when the html is loaded or refreshed by changing the model data, and once replaced they disappear, so they can only be computed once.
 The only exception are templates within the `_`attributes, they will keep the template as a string and process it when a measurable event is fired, without actually replacing it.
+
+### Issues / Bugs
+* Using the combination of `position: relative; box-sizing: border-box;` with top or left border width > 0 on an element used as absoluteTarget or using `box-sizing: border-box;` with top or left border width > 0 on a RelativeTarget, or `position: relative; box-sizing: border-box;` may yeld a wrong measured value due to borders. A fix has been implemented but not tested in depth, it is still suggested to avoid this combination. Splitting the troublesome element into a bordered shell and a border-less 'target' content element will be safe while keeping the same visual result.
+
+
 ***

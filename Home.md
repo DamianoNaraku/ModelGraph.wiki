@@ -35,14 +35,14 @@ The **_absolute target_** is the size of the graph containing the element.
 
 ### `_rule`[.]*
 
-Example: `_ruleRadius1="$##radiusAttributeName.values$ = [width/2]"`
+Example: `_ruleRadius1="$##radiusAttributeName.values.0$ = [width/2]"`
 
 Contains a rule for changing a modelling attribute value according to the GUI status of the element. the rule have a left and a right part separated by a `=` character.
 The left part must be a variable, currently all variables in this context must end with `values`, and it is impossible for example to set the upperbound according to the gui position. Although it is easily implementable it is probably undesirable for anything other than `value`.
 
 ### `_import`[.]*
 
-Example: `_import1="width = $##radiusAttributeName.values$[0] * 2"`
+Example: `_import1="width = $##radiusAttributeName.values.0$[0] * 2"`
 
 This is the reverse of `rule`[.]* and is used to update the html according to changes in the logical model.
 this is not mandatory but highly suggested. If those attributes are missing the link between the graph and the logic will not be bi-directional and a change is made on the model through the propertyBar, the changes will not be graphically displayed. This is the only attribute type that will not be updated or processed at every change of the measurable element, instead it will be processed when a change occurred in the logical model, allowing the html graphical representation to be coherent with it.
@@ -51,7 +51,7 @@ The left part of the expression must be a predefined variable among `width, heig
 
 ### `_export`[.]*
 
-Example: `_export1="#DiameterWith[jQuerySelector="example"] = $##radiusAttributeName.values$[0] + a.radius"`
+Example: `_export1="#DiameterWith[jQuerySelector="example"] = $##radiusAttributeName.values.0$[0] + a.radius"`
 
 This allows to display in other target html elements the current status of the graphical or logical view of the model.
 For example printing the current sizes on a different element that will act as a descriptor for the .measurable dynamical element.

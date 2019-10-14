@@ -136,4 +136,8 @@ Timing and parsing order of attributes:
 <tr><th>_chain</th><td>3°</td><td>-</td><td>&#10004;</td><td>-</td></tr>
 <tr><th>_import</th><td>3°</td><td>&#10004;</td><td>-</td><td>-</td></tr>
 </table>
+
+### Interaction with templates
+Every template will be replaced when the html is loaded or refreshed by changing the model data, and once replaced they disappear, so they can only be computed once.
+The only exception are templates within the `_`attributes, they will keep the template as a string and process it when a measurable event is fired, without actually replacing it.
 ***

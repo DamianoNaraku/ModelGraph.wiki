@@ -1,7 +1,7 @@
 
 ***
 
-# describing **.measurable** reserved HTML classes
+# **.measurable** reserved HTML classes
 
 helper [tool](https://jsfiddle.net/Naraku/gcuxvy2q/) for generating valid options.
 

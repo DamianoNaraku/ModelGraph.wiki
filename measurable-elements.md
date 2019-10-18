@@ -1,23 +1,28 @@
 
 ***
 
-# Customizing a vertex, reserved HTML classes.
-##.measurable
+# describing **.measurable** reserved HTML classes
+
 helper [tool](https://jsfiddle.net/Naraku/gcuxvy2q/) for generating valid options.
 
-Allows the element to move, resize, rotate with defined constraints while measuring the size, location, rotation with the possibility to store those values inside modelling attributes.
+Allows the element to move, resize, rotate(work in progress) with defined constraints while measuring the size, location, rotation with the possibility to store those values inside modelling attributes.
 His behaviour is ruled by 3 macro categories of attributes
 * `r_`[.]* specify jQueryUI's [resizable](https://jqueryui.com/resizable/) options.
 * `d_`[.]* specify jQueryUI's [draggable](https://jqueryui.com/draggable/) options.
 * `_`[.]* attributes are establishing the link between the logical model and his html view.
 They all have a mix of javascript, _predefined variables_ and `$##templateVariables$` as attribute values.
 The inner code will compute a single "return" value that is stored in a newly created variable with the same name without the `_` prefix.
+
+
 `_`[.]* attributes are further classified by those categories:
-** `_constraint`[.]* are limiting the size or position of the .measurable element according to the logical model or the position/size of other html elements.
-** `_rule`[.]* are establishing the link "html -> logic".
-** `_import`[.]* are establishing the link "logic -> html".
-** `_export`[.]* are establishing the link "(logic OR html) -> html", allowing to propagate the computed values to other elements.
-** `_`[.]* elements not falling in previous categories are called "pseudo-variables", they will compute a value that can be read by other attributes without any direct interference with the html or the logical model.
+
+*  `_constraint`[.]* are limiting the size or position of the .measurable element according to the logical model or the position/size of other html elements.
+* `_rule`[.]* are establishing the link "html -> logic".
+* `_dstyle`[.]* upon evaluation the result will be merged with the current `style` element, establishing the link "(logic OR htmlData) -> htmlStyle".
+* `_export`[.]* are allowing to propagate the computed values to other elements by editing the target element's html or attribute.
+* `_import`[.]* are establishing the link "logic -> html". **(obsolete, replaced by dstyle)**
+* `_chain`[.]* allows to change the evaluation order of other attributes or evaluate special attributes placed on other elements not related with the current event.
+* `_`[.]* elements not falling in previous categories are called "pseudo-variables", they will compute a value that can be read by other attributes without any direct interference with the html or the logical model.
 Since the evaluation order matters, be careful to place attributes with dependencies only after all the attributes from which it is dependent and don't create circular references.
 
 List of predefined variables:

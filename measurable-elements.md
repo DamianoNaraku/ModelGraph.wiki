@@ -112,11 +112,11 @@ This is a more complete example that shows the combined use of custom attributes
 
 `<circle class="measurable" pi="3.1416" _radius="width/2" _area="a.pi * a.radius" export1="#$##id$_exportID_radius = a.radius" _export2="#$##id$_exportID_area[thisSelectorIs="moreComplex"] = a.area">`
 
-  `Circle description.`
+  `    Circle description.`
 
-  `<br>Radius: <span id="$##id$_exportID_radius" />;`
+  `    <br>Radius: <span id="$##id$_exportID_radius" />;`
 
-  `<br>Area: <span id="$##id$_exportID_area" thisSelectorIs="moreComplex" />`
+  `    <br>Area: <span id="$##id$_exportID_area" thisSelectorIs="moreComplex" />`
 
 `</circle>`
 

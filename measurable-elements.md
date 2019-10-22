@@ -108,7 +108,7 @@ Since chains are evaluated after all of them, you can target a `_constraint` wit
 
 ***
 
-This is a more complex example that shows the combined use of custom attributes and export attributes to emulate the behaviour of code variables and dinamically display his size:
+This is a more complete example that shows the combined use of custom attributes and export attributes to emulate the behaviour of code variables and dinamically display his size:
 
 `<circle class="measurable" pi="3.1416" _radius="width/2" _area="a.pi * a.radius" export1="#$##id$_exportID_radius = a.radius" _export2="#$##id$_exportID_area[thisSelectorIs="moreComplex"] = a.area">`
 

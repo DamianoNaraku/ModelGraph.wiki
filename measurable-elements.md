@@ -148,7 +148,22 @@ Timing and parsing order of attributes:
 Every template will be replaced when the html is loaded or refreshed by changing the model data, and once replaced they disappear, so they can only be computed once.
 The only exception are templates within the `_`attributes, they will keep the template as a string and process it when a measurable event is fired, without actually replacing it.
 
-### Issues / Bugs
+### Hacks / Useful misusings.
+* While the evaluated conditions are executed in a sandbox and all variables are gone after the execution, one could store the variables inside the `window` variable.
+
+This behaviour is not intended nor recommended but it is currently the only way to keep track of the path followed (position history) by the elements.
+
+The trick is to store an array somewhere inside `window` and push information such as `width` or `positionAbsX` by using the code evaluation of some '`_`' attribute fired when the element is moving.
+
+### Issues / Bugs / Limitations
+* `_constraint`[.]'s only allows first grade inequality for the explicit member (left side of the equation).
+
+For example, the parabola equation `y = ax^2 + bx + c;` is only allowed by using y as the left parameter, and if you try to put the element outside the parabola, the X position will be left unchanged and the Y position will be dynamically adjusted according to X.
+
+Since it is not possible to re-write the equation using X as left side, you cannot have a "vertical" parabola with auto-adjusting X position according to Y.
+
+Elliptical paths are 2° grade on both axis and are not implementable at all.
+
 * Using the combination of `position: relative; box-sizing: border-box;` with top or left border width > 0 on an element used as absoluteTarget or using `box-sizing: border-box;` with top or left border width > 0 on a RelativeTarget, or `position: relative; box-sizing: border-box;` may yeld a wrong measured value due to borders. A fix has been implemented but not tested in depth, it is still suggested to avoid this combination. Splitting the troublesome element into a bordered shell and a border-less 'target' content element will be safe while keeping the same visual result.
 
 

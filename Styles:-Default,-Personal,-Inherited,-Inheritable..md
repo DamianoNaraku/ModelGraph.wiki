@@ -18,6 +18,9 @@ This section is good to avoid going back to the MetaModel graph if you are worki
 Furthermore, if you click a visual element on the graph, the Personal and the Inherited editor will only show the html fragment that takes care of displaying that clicked element and of his DOM's childrens.
 This easily allows to do pinpointed interventions without having to search the affected area within the entire html.
 If you want to see and change a wider HTML scope, you can either click a element closer to the object's html root or use the "up" button on the top-left of the screen. That will allow you to select the upper level of html in DOM's tree until you reach the root of the html that displays the selected ModelPiece.
+While being in the StyleEditor tab, a red dashed border is displayed around the HTML that would be affected by the changes of Personal and Inherited style.
+
+
 Since in the "Inheritable" section you are editing the style of something in different level (ie: M1 objects while being in M2 graph) you cannot directly click or see what you are editing, so it will only allow to edit Html roots.
 
 NB: the default style is immutable, but by changing the Inherited style of M2, you will make changes in M3's inheritable view and it looks like the M2 object's default style is changed.

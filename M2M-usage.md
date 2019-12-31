@@ -1,1 +1,3 @@
 ![style editor screenshot](https://lh5.googleusercontent.com/tu0SUcdrt_1jCEdJEAPawCbWZTPsSdGYJbml7lm1H-UfHZyUkjpsZtNaAKoTHCxQJtvh2nRhIahiaztupuRD=w1366-h695)
+
+![](https://mgpoca.by.files.1drv.com/y4mne2taK1YiCZ104RNDgRxc5oTBZLkm-q4sq71oGmt73QTVOFdp2e8ZQqQLX8MAJczLFm732YccI84C4eiy4EhEbuGNn8WkUXQc-8vPmkxBj2FLNbQjpahirMGYubwM4cZjFljX9DbW4A-B2NFGzhnaoniH56Zt1WA8WRgJk2MZDVp0oeGnuryz3Vrt4g_-fa5K3vNgutzrF4lgI7PLbvvXg?width=1366&height=665&cropmode=none)

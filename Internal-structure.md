@@ -16,13 +16,13 @@ The MetaMetaModel structure is readonly, but his instance-inheritable features a
 
 # Dependencies
 ## Server side
-Node.js 10.6.0
+* Node.js 10.6.0
 ## Client side
-Angular/CLI 7.3.2
-Typescript 3.2.4
+* Angular/CLI 7.3.2
+* Typescript 3.2.4
 ## Libraries
-jQuery 3.3 (MIT license) [9]
-sax.js 1.2.4 (ISC license) [5]
-stringSimilarity 3.0.0 (ISC license) [6]
-xml-js 1.6.11 (MIT license) [7]
-detect-zoom 1.0.2 (unlicensed) [8]
+* jQuery 3.3 (MIT license) [9]
+* sax.js 1.2.4 (ISC license) [5]
+* stringSimilarity 3.0.0 (ISC license) [6]
+* xml-js 1.6.11 (MIT license) [7]
+* detect-zoom 1.0.2 (unlicensed) [8]

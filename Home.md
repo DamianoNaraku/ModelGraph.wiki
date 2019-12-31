@@ -1,2 +1,20 @@
-todo:
-only [this page](https://github.com/DamianoNaraku/ModelGraph/wiki/measurable-elements) is available for now.
+# Introduction
+This project is a modeling web platform that allows M2M and (soon) M2T transoformation of Models and Metamodels with a modelling graphical interface updated at run-time according to the properties of the meta-model, guiding the user to create models that conform to a metamodel while automatically updating the model to ensure compliance in the event of changes to the metamodel. e.g. if an attribute is removed, all values linked to that attribute are removed too, if the attribute changes type from int to bool, the linked values equal to zero are changed to "false" while the other becomes "true".
+Since this project deeply links the model with the metamodel and automatizes the compliance while editing the (meta)models, it is not possible to load a model without a metamodel or with a non compliant metamodel.
+
+
+
+# Index
+Premises
+
+Internal structure of the project
+
+M2M functionality of the platform
+
+GUI customization and M2T functionality
+
+The console
+
+Glossary
+
+Bibliografy and sources of citations.

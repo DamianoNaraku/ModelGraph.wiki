@@ -11,6 +11,7 @@ First we need to know the interface.
 4 is the **_right sidebar_**, composed of:
 
 4.1: the **_style editor_**
+
 ![style editor screenshot](https://lh5.googleusercontent.com/tu0SUcdrt_1jCEdJEAPawCbWZTPsSdGYJbml7lm1H-UfHZyUkjpsZtNaAKoTHCxQJtvh2nRhIahiaztupuRD=w1366-h695)
 
  is used to layout, customize the graphical appearance and add features or constraints through Viewpoints, it is a wide topic described [here](https://github.com/DamianoNaraku/ModelGraph/wiki/Graph-Customization).

@@ -8,7 +8,7 @@ First we need to know the interface.
 
 3 Is the graph, the core of the application will display the current Metamodel or Model diagrammatically.
 
-4 is the **_right sidebar_** is focused on editing existing selected sub-element of the graph and is composed of:
+4 is the **_right sidebar_** is focused on editing a selected sub-element of the graph and is composed of:
 
 4.1: the **_style editor_**
 

@@ -12,6 +12,7 @@ https://drive.google.com/file/d/1Ba6nEG738h7SX_L0xYq2pMjC4M7wj2jC/view?usp=shari
 The modelPieces B, A, b2 have a personal style applied.
 
 The modelPieces b1, b3 have a inherited style applied (from B). If the property inheritable of the View linked to B is edited, both b1, b3 and any future uncustomized instance will change accordingly.
+b2 has both the inherited style and the personal style, but the personal style overrides the inherited.
 
 The only ModelPiece without any view is a1, that will inherit the default, immutable GUI.
 

@@ -16,12 +16,12 @@ Premises
 
 [Internal structure of the project](https://github.com/DamianoNaraku/ModelGraph/wiki/Internal-structure)
 
-M2M functionality of the platform
+[M2M functionality of the platform](https://github.com/DamianoNaraku/ModelGraph/wiki/M2M-usage)
 
-GUI customization and M2T functionality
+[Graph customization and M2T functionality](https://github.com/DamianoNaraku/ModelGraph/wiki/Graph-Customization)
 
 The console
 
-Glossary
+Themes
 
 Bibliografy and sources of citations.

@@ -14,3 +14,4 @@ When ModelPiece's generated html is inserted for display inside the graph, the d
 Once something on the graph is interacted, an event will follow the DOM's tree from the clicked point to the root until it can find an element with the data-modelPieceID element. Once it is recognized as the root of a ModelPiece, that ModelPiece will be retrieved and become the selected element.
 If the element is interacted with a click, it will be the one displayed and editable on the right sidebar.
 If the element is interacted with a change event on a <input>, <select> or <textarea> node, some action that will modify the model's content will be triggered according to the rules described in the reserved classes section.
+Other interactions may happen with customized events or "measurable" elements.

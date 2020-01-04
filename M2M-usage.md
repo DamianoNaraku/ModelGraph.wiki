@@ -20,4 +20,4 @@ First we need to know the interface.
 
 4.3: the **_raw editor_** will display the of eCore text generated from the selected fragment, it is currently readonly but will become editable with next updates (low priority).
 
-5: finally the **_Topbar_** contains options to edit some M3 options, rename primitive types, export and import save files, edit the overall graphical theme, changin user... and generally any action with an influence range wider than the current graph.
+5: finally the **_Topbar_** contains options to edit some M3 options, rename primitive types, export and import save files, edit the overall graphical theme, changin user... and generally any action with a wide influence range.

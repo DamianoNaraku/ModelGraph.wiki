@@ -16,7 +16,7 @@ First we need to know the interface.
 
  is used to layout, customize the graphical appearance and add features or constraints through Viewpoints, it is a wide topic described [here](https://github.com/DamianoNaraku/ModelGraph/wiki/Graph-Customization).
 
-4.2: the **_structured editor_** or **_tree view_** of the model is a section describing the model is a non customizable, tree-like way. This section can be used to select, locate and edit invisible or piled elements or just as a different built-in viewpoint.
+4.2: the **_structured editor_** (or **_tree view_** of the model) is a section describing the (meta)model. It is a non customizable, tree-like viewpoint. This section can be used to select, locate and edit invisible or stacked elements, or just as a different built-in additional viewpoint.
 
 4.3: the **_raw editor_** will display the of eCore text generated from the selected fragment, it is currently readonly but will become editable with next updates (low priority).
 

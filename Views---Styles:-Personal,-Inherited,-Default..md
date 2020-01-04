@@ -26,7 +26,7 @@ By clicking the "Inheritable style" button on the bottom, a new section with the
 
 Since M1 ModelPieces cannot have instances no one could apply their Inheritable style, so the section is disabled for them.
 
-The Inherited style is mostly a shortcut, it will contain and behave exactly as if we are editing the "Inherited" section of the metaParent.
+The Inherited style is mostly a shortcut, it will contain and behave exactly as if we are editing the "Inheritable" section of the metaParent.
 
 This section is good to avoid going back to the MetaModel graph if you are working on the Model and suddenly want to change inherited styles, it also allows to edit the inherited style for M2 objects. Since there is no M3 graph this could not be done through other means.
 

@@ -18,6 +18,7 @@ b2 has both the inherited style and the personal style, but the personal style o
 The only ModelPiece without any view is a1, that will inherit the default, immutable GUI.
 
 https://drive.google.com/file/d/1vCqYgQk0g0C-MhAkN96JcJsepZseHFva/view?usp=sharing
+This editor will be displayed only after an element is selected on the graph and will edit that element’s ViewRule.
 
 The visible main section of the Style editor only allows to edit the personal View.
 
